@@ -43,8 +43,8 @@ map({ "x" }, "p", "P", { silent = true })
 -- better movement
 map({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
 map({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
-map({ "n", "x" }, "H", "0^")
 map("o", "H", "^")
+map({ "n", "x" }, "H", "0^")
 map({ "n", "v", "o" }, "L", "$zv")
 
 -- quickfix

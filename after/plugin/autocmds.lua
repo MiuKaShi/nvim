@@ -84,8 +84,10 @@ autocmd("FileType", {
 
 -- Don't auto commenting new lines
 autocmd("BufEnter", {
-  pattern = "",
-  command = "set fo-=c fo-=r fo-=o",
+  pattern = "*",
+  callback = function()
+    vim.opt_local.formatoptions:remove({ "c", "r", "o" })
+  end,
 })
 
 -- automatically disable search highlight

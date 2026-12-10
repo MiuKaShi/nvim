@@ -4,7 +4,7 @@ vim.opt_local.softtabstop = 2
 vim.opt_local.scrolloff = 10
 
 -- hide links and some markup (for obsidian plugin)
-vim.opt_local.conceallevel = 2
+-- vim.opt_local.conceallevel = 2
 
 vim.opt_local.expandtab = true
 vim.opt_local.spelllang = { "en_us", "cjk" }

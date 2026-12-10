@@ -170,20 +170,20 @@ return {
   },
 
   -- logical match
-  {
-    "andymass/vim-matchup",
-    event = { "BufReadPost", "UIEnter" },
-    init = function()
-      vim.g.matchup_surround_enabled = 1
-      vim.g.matchup_transmute_enabled = 1
-      vim.g.matchup_matchparen_deferred = 1 --improves performance a bit
-      vim.g.matchup_matchparen_offscreen = { method = "popup" }
-    end,
-    keys = {
-      { "m", "<Plug>(matchup-%)", desc = "Goto Matching Bracket" },
-    },
-    dependencies = "nvim-treesitter/nvim-treesitter",
-  },
+  -- {
+  --   "andymass/vim-matchup",
+  --   event = { "BufReadPost", "UIEnter" },
+  --   init = function()
+  --     vim.g.matchup_surround_enabled = 1
+  --     vim.g.matchup_transmute_enabled = 1
+  --     vim.g.matchup_matchparen_deferred = 1 --improves performance a bit
+  --     vim.g.matchup_matchparen_offscreen = { method = "popup" }
+  --   end,
+  --   keys = {
+  --     { "m", "<Plug>(matchup-%)", desc = "Goto Matching Bracket" },
+  --   },
+  --   dependencies = "nvim-treesitter/nvim-treesitter",
+  -- },
 
   -- comment
   {
@@ -392,7 +392,7 @@ endfunction
       end,
       mappings = {},
       ui = {
-        enable = true,
+        enable = false,
       },
     },
     keys = {
@@ -426,44 +426,54 @@ endfunction
   },
 
   -- fold
-  -- {
-  --   "chrisgrieser/nvim-origami",
-  --   event = "VeryLazy",
-  --   init = function()
-  --     vim.opt.foldlevel = 99 -- disable vim's auto-fold
-  --     vim.opt.foldlevelstart = 99
-  --   end,
-  --   opts = {
-  --     foldKeymaps = {
-  --       setup = false, -- setting on my own since I remap `H` and `L`
-  --       scrollLeftOnCaret = true, -- `^` should scroll left (basically mapped to `0^`)
-  --     },
-  --     foldtext = {
-  --       padding = 2,
-  --       lineCount = { template = "󰘖 %d" },
-  --     },
-  --   },
-  --   keys = { { "<BS>", function() require("origami").h() end, desc = "toggle fold" } },
-  -- },
+  {
+    "chrisgrieser/nvim-origami",
+    event = "VeryLazy",
+    init = function()
+      vim.opt.foldlevel = 99 -- disable vim's auto-fold
+      vim.opt.foldlevelstart = 99
+    end,
+    opts = {
+      foldKeymaps = {
+        setup = false, -- setting on my own since I remap `H` and `L`
+        scrollLeftOnCaret = true, -- `^` should scroll left (basically mapped to `0^`)
+      },
+      foldtext = {
+        padding = { width = 2 },
+        lineCount = { template = "󰘖 %d" },
+      },
+    },
+    keys = {
+      {
+        "H",
+        function()
+          if vim.fn.col "." <= (vim.fn.getline("."):find "%S" or 1) then
+            require("origami").h()
+          else
+            vim.cmd "normal! 0^"
+          end
+        end,
+        mode = { "n", "x" },
+        desc = "Origami h or first non-blank",
+      },
+      { "l", function() require("origami").l() end, mode = { "n", "x" }, desc = "Origami l" },
+    },
+  },
 
   -- convenience file operations
   {
     "chrisgrieser/nvim-genghis",
-    dependencies = "stevearc/dressing.nvim",
     cmd = "Genghis",
     keys = {
 			-- stylua: ignore start
-			{"<C-p>", function() require("genghis").copyFilepath() end, desc = "󰞇 Copy path" },
-			{"<C-t>", function() require("genghis").copyRelativePath() end, desc = "󰞇 Copy relative path" },
-			{"<C-n>", function() require("genghis").copyFilename() end, desc = "󰞇 Copy filename" },
-			{"<C-r>", function() require("genghis").renameFile() end, desc = "󰞇 Rename file" },
+			{"<leader>yp", function() require("genghis").copyFilepath() end, desc = "󰞇 Copy path" },
+			{"<leader>yr", function() require("genghis").copyRelativePath() end, desc = "󰞇 Copy relative path" },
+			{"<leader>yn", function() require("genghis").copyFilename() end, desc = "󰞇 Copy filename" },
 
-			{"<D-n>", function() require("genghis").createNewFile() end, desc = "󰞇 Create new file" },
-			{"<C-d>", function() require("genghis").duplicateFile() end, desc = "󰞇 Duplicate file" },
-			{"<D-M>", function() require("genghis").moveToFolderInCwd() end, desc = "󰞇 Move file" },
-			{"<leader>fx", function() require("genghis").moveSelectionToNewFile() end, mode = "x", desc = "󰞇 Selection to new file" },
-
-			{"<leader>xx", function() require("genghis").chmodx() end, desc = "󰞇 chmod +x" },
+			{"<leader>fr", function() require("genghis").renameFile() end, desc = "󰞇 Rename file" },
+			{"<leader>fn", function() require("genghis").createNewFileInFolder() end, desc = "󰞇 Create new file" },
+			{"<leader>fx", function() require("genghis").chmodx() end, desc = "󰞇 chmod +x" },
+			{"<leader>fw", function() require("genghis").duplicateFile() end, desc = "󰞇 Duplicate file" },
       -- stylua: ignore end
     },
   },
