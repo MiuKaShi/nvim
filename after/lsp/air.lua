@@ -1,4 +1,4 @@
 return {
-  cmd = { "r-air", "language-server" },
+  cmd = { "air", "language-server" },
   filetypes = { "r" },
 }
